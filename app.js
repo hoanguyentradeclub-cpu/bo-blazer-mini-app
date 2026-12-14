@@ -2,7 +2,7 @@
    Cấu hình username shop trong SHOP_CONFIG bên dưới trước khi phát hành. */
 const SHOP_CONFIG = {
   // Chỉ nhập username Telegram của shop, không có @. Ví dụ: "BoBlazer2hand"
-  telegramUsername: "YOUR_SHOP_USERNAME",
+  telegramUsername: "BoBlazerBot",
   currency: "₫"
 };
 

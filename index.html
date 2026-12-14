@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f1e9" />
+  <meta name="description" content="Bơ Blazer 2hand — tuyển chọn blazer và thời trang secondhand." />
+  <title>Bơ Blazer 2hand</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Bơ Blazer trang chủ">
+        <span class="brand-mark">BƠ</span>
+        <span class="brand-copy"><strong>BƠ BLAZER</strong><small>SECONDHAND BOUTIQUE</small></span>
+      </a>
+      <button class="icon-btn cart-top" id="cartOpen" aria-label="Mở giỏ hàng">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 10.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="10" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">CURATED SECONDHAND · VIETNAM</p>
+          <h1>Mặc đẹp.<br><em>Sống chất.</em></h1>
+          <p class="hero-text">Những chiếc blazer được tuyển chọn kỹ — dành cho phong cách riêng của bạn.</p>
+          <button class="dark-btn" id="shopNow">Khám phá bộ sưu tập <span>↗</span></button>
+        </div>
+        <div class="hero-image-wrap">
+          <img class="hero-image" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=1000&q=85" alt="Áo blazer thời trang" />
+          <div class="hero-stamp">PRE-LOVED<br><b>WITH LOVE</b></div>
+        </div>
+        <div class="hero-index">01 <span>/</span> 04</div>
+      </section>
+
+      <section class="intro-strip">
+        <span>PRE-LOVED, RE-LOVED</span><i></i><span>ONE-OF-A-KIND FINDS</span><i></i><span>STYLE YOUR WAY</span>
+      </section>
+
+      <section class="collection" id="collection">
+        <div class="section-heading">
+          <div><p class="eyebrow">THE EDIT</p><h2>Bộ sưu tập</h2></div>
+          <span class="muted" id="productTotal">0 sản phẩm</span>
+        </div>
+        <div class="category-row" id="categories" aria-label="Danh mục sản phẩm">
+          <button class="category-chip active" data-category="Tất cả">Tất cả</button>
+          <button class="category-chip" data-category="Blazer nữ">Blazer nữ</button>
+          <button class="category-chip" data-category="Vest">Vest</button>
+          <button class="category-chip" data-category="Áo khoác">Áo khoác</button>
+          <button class="category-chip" data-category="Hàng mới về">Hàng mới về</button>
+        </div>
+        <label class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <input id="searchInput" type="search" placeholder="Tìm blazer, màu sắc, size..." autocomplete="off" />
+        </label>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
+      <section class="promise">
+        <p class="eyebrow">WHY BƠ BLAZER</p>
+        <h2>Mỗi món đồ<br><em>một câu chuyện riêng.</em></h2>
+        <div class="promise-grid">
+          <div><span>01</span><b>Tuyển chọn</b><p>Chọn lọc từng thiết kế và tình trạng sản phẩm.</p></div>
+          <div><span>02</span><b>Độc bản</b><p>Nhiều mẫu chỉ có một chiếc duy nhất.</p></div>
+          <div><span>03</span><b>Tận tâm</b><p>Hỗ trợ tư vấn size trước khi bạn đặt hàng.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="brand-mark footer-mark">BƠ</div>
+      <p class="footer-name">BƠ BLAZER 2HAND</p>
+      <p>Curated pieces. A style of your own.</p>
+      <small>© <span id="year"></span> Bơ Blazer 2hand</small>
+    </footer>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Giỏ hàng">
+    <div class="drawer-head"><div><p class="eyebrow">YOUR SELECTION</p><h2>Giỏ hàng</h2></div><button class="close-btn" id="cartClose" aria-label="Đóng">×</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-bottom">
+      <div class="total-line"><span>Tạm tính</span><strong id="cartTotal">0₫</strong></div>
+      <button class="dark-btn full-btn" id="checkoutBtn">Tiến hành đặt hàng <span>↗</span></button>
+      <p class="tiny-note">Shop sẽ xác nhận tình trạng hàng và phí vận chuyển trước khi chốt đơn.</p>
+    </div>
+  </aside>
+
+  <section class="modal" id="productModal" aria-modal="true" role="dialog">
+    <button class="close-btn modal-close" id="modalClose" aria-label="Đóng">×</button>
+    <div id="productDetail"></div>
+  </section>
+
+  <section class="modal checkout-modal" id="checkoutModal" aria-modal="true" role="dialog">
+    <button class="close-btn modal-close" id="checkoutClose" aria-label="Đóng">×</button>
+    <p class="eyebrow">ALMOST YOURS</p><h2>Thông tin đặt hàng</h2>
+    <p class="muted">Điền thông tin để shop liên hệ xác nhận đơn.</p>
+    <form id="checkoutForm">
+      <label>Họ và tên<input name="name" required maxlength="80" placeholder="Tên người nhận" /></label>
+      <label>Số điện thoại<input name="phone" required inputmode="tel" maxlength="20" placeholder="09xx xxx xxx" /></label>
+      <label>Địa chỉ nhận hàng<textarea name="address" required rows="2" maxlength="240" placeholder="Số nhà, đường, xã/phường, tỉnh/thành"></textarea></label>
+      <label>Ghi chú (không bắt buộc)<textarea name="note" rows="2" maxlength="240" placeholder="Ví dụ: gọi trước khi giao"></textarea></label>
+      <div class="checkout-total"><span>Tổng tạm tính</span><strong id="checkoutTotal">0₫</strong></div>
+      <button class="dark-btn full-btn" type="submit">Gửi đơn qua Telegram <span>↗</span></button>
+    </form>
+    <p class="tiny-note">Chưa thanh toán tại đây. Shop sẽ liên hệ xác nhận đơn hàng.</p>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/products.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
